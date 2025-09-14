@@ -1,0 +1,118 @@
+// Learning Assistant - Active Engagement System
+// Collects at least 3 unique questions before allowing module progression
+
+FUNCTION collectEngagementQuestions():
+    // Initialize variables
+    userQuestions = EMPTY_LIST
+    minRequiredQuestions = 3
+    questionCount = 0
+    
+    PRINT "=== Learning Assistant - Active Engagement ==="
+    PRINT "To proceed to the next module, you need to ask at least 3 questions about the content."
+    PRINT "This helps ensure you're actively thinking about what you've learned!"
+    PRINT ""
+    
+    // Main loop to collect questions
+    WHILE questionCount < minRequiredQuestions:
+        isValidQuestion = FALSE
+        
+        // Inner loop to handle question validation
+        WHILE NOT isValidQuestion:
+            PRINT "Please enter question #" + (questionCount + 1) + ":"
+            userInput = GET_INPUT()
+            
+            // Clean the input
+            cleanQuestion = TRIM(userInput)
+            cleanQuestionLower = LOWERCASE(cleanQuestion)
+            
+            // Check if input is empty
+            IF cleanQuestion == "":
+                PRINT "Error: Please enter a valid question."
+                CONTINUE
+            END IF
+            
+            // Check if it's actually a question (ends with ?)
+            IF NOT cleanQuestion ENDS_WITH "?":
+                PRINT "Error: Please make sure your input ends with a question mark (?)."
+                CONTINUE
+            END IF
+            
+            // Check if question is too short (less than 5 words)
+            words = SPLIT(cleanQuestion, " ")
+            IF LENGTH(words) < 5:
+                PRINT "Error: Please ask a more detailed question (at least 5 words)."
+                CONTINUE
+            END IF
+            
+            // Check for duplicate questions using if condition
+            IF cleanQuestionLower IN userQuestions:
+                PRINT "Error: You've already asked this question!"
+                PRINT "Please think of a different question about the content."
+                CONTINUE
+            END IF
+            
+            // Question is valid and unique
+            userQuestions.ADD(cleanQuestionLower)
+            questionCount = questionCount + 1
+            isValidQuestion = TRUE
+            
+            PRINT "✓ Great question! (" + questionCount + "/" + minRequiredQuestions + " questions collected)"
+            PRINT ""
+        END WHILE
+    END WHILE
+    
+    // Check if requirement is met using if condition
+    IF questionCount >= minRequiredQuestions:
+        PRINT "🎉 Excellent work! You've asked " + questionCount + " thoughtful questions."
+        PRINT ""
+        PRINT "=== Your Questions ==="
+        FOR i FROM 0 TO LENGTH(userQuestions) - 1:
+            PRINT (i + 1) + ". " + userQuestions[i]
+        END FOR
+        PRINT ""
+        RETURN "Proceed to next module"
+    END IF
+    
+    // This shouldn't happen given our loop, but good practice
+    RETURN "Requirement not met"
+END FUNCTION
+
+// Alternative simpler version
+FUNCTION simpleQuestionCollector():
+    questions = EMPTY_LIST
+    
+    WHILE LENGTH(questions) < 3:
+        PRINT "Enter question " + (LENGTH(questions) + 1) + ":"
+        question = TRIM(GET_INPUT())
+        
+        // Basic validation
+        IF question != "" AND question ENDS_WITH "?" AND question NOT IN questions:
+            questions.ADD(question)
+            PRINT "Question accepted! (" + LENGTH(questions) + "/3)"
+        ELSE:
+            PRINT "Invalid or duplicate question. Try again."
+        END IF
+    END WHILE
+    
+    // Check completion condition
+    IF LENGTH(questions) >= 3:
+        RETURN "Proceed to next module"
+    END IF
+END FUNCTION
+
+// Main program execution
+BEGIN MAIN:
+    PRINT "Welcome to the Active Learning System!"
+    PRINT ""
+    
+    result = collectEngagementQuestions()
+    
+    PRINT "Status: " + result
+    
+    IF result == "Proceed to next module":
+        PRINT "You may now continue to the next learning module!"
+        PRINT "Your engagement shows you're ready for new content."
+    ELSE:
+        PRINT "Please complete the question requirement to proceed."
+    END IF
+END MAIN

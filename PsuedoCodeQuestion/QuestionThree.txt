@@ -1,0 +1,73 @@
+function validateStudentReason() {
+    let attempts = 0;
+    const maxTries = 3;
+    const keyWords = ["because", "so", "therefore"];
+    
+    while (attempts < maxTries) {
+        attempts++;
+        
+        // Ask student for their reasoning
+        console.log(`Please enter your reason (attempt ${attempts}/${maxTries}):`);
+        let studentResponse = getUserInput();
+        
+        // Basic cleanup - trim whitespace and convert to lowercase for checking
+        let cleanResponse = studentResponse.trim().toLowerCase();
+        let wordList = studentResponse.trim().split(/\s+/); // Split on any whitespace
+        
+        // First check: does it have enough words?
+        if (wordList.length < 5) {
+            if (attempts < maxTries) {
+                console.log("That's too short! Please write at least 5 words to explain your thinking.");
+                continue;
+            }
+            break;
+        }
+        
+        // Second check: does it contain reasoning words?
+        let hasReasoningWord = false;
+        for (let word of keyWords) {
+            if (cleanResponse.includes(word)) {
+                hasReasoningWord = true;
+                break;
+            }
+        }
+        
+        if (!hasReasoningWord) {
+            if (attempts < maxTries) {
+                console.log("I need to see your reasoning! Try using words like 'because', 'so', or 'therefore' to explain why.");
+                continue;
+            }
+            break;
+        }
+        
+        // Both checks passed!
+        console.log("Great reasoning! Your answer has been accepted.");
+        return { success: true, reason: studentResponse, attempts: attempts };
+    }
+    
+    // If we get here, all attempts were used up
+    console.log("Sorry, you've used all your attempts. Please ask your teacher for help.");
+    return { success: false, attempts: attempts };
+}
+
+// Simpler version that's easier to understand
+function checkStudentReason(userInput) {
+    const words = userInput.trim().split(/\s+/);
+    const reasoningWords = ["because", "so", "therefore"];
+    
+    // Too short?
+    if (words.length < 5) {
+        return "Please write more - I need at least 5 words to understand your thinking.";
+    }
+    
+    // Missing reasoning?
+    const hasReasoning = reasoningWords.some(word => 
+        userInput.toLowerCase().includes(word)
+    );
+    
+    if (!hasReasoning) {
+        return "Can you explain WHY? Try using 'because', 'so', or 'therefore'.";
+    }
+    
+    return "Perfect! I can see your reasoning clearly.";
+}

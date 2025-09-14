@@ -1,0 +1,102 @@
+// Social Note-Taking Platform - Thread Notes System
+// Prevents duplicate notes and allows up to 3 unique notes per thread
+
+FUNCTION collectThreadNotes():
+    // Initialize storage for submitted notes
+    submittedNotes = EMPTY_LIST
+    maxNotes = 3
+    currentNoteCount = 0
+    
+    PRINT "=== Social Note-Taking Platform ==="
+    PRINT "You can submit up to 3 unique notes in this thread."
+    PRINT ""
+    
+    // Main loop to collect up to 3 unique notes
+    WHILE currentNoteCount < maxNotes:
+        isDuplicate = TRUE
+        
+        // Inner loop to handle duplicates
+        WHILE isDuplicate:
+            PRINT "Enter note #" + (currentNoteCount + 1) + ":"
+            userNote = GET_INPUT()
+            
+            // Trim whitespace and convert to lowercase for comparison
+            cleanNote = TRIM(LOWERCASE(userNote))
+            
+            // Check if note is empty
+            IF cleanNote == "":
+                PRINT "Error: Note cannot be empty. Please enter a valid note."
+                CONTINUE
+            END IF
+            
+            // Check for duplicates using if condition
+            IF cleanNote IN submittedNotes:
+                PRINT "Error: You already submitted this note!"
+                PRINT "Please enter a different note."
+                PRINT ""
+            ELSE:
+                // Note is unique - accept it
+                isDuplicate = FALSE
+                submittedNotes.ADD(cleanNote)
+                currentNoteCount = currentNoteCount + 1
+                
+                PRINT "✓ Note accepted! (" + currentNoteCount + "/" + maxNotes + " notes submitted)"
+                PRINT ""
+            END IF
+        END WHILE
+        
+        // Ask if user wants to continue (if they haven't reached max)
+        IF currentNoteCount < maxNotes:
+            PRINT "Would you like to submit another note? (yes/no):"
+            continueChoice = GET_INPUT()
+            
+            IF LOWERCASE(continueChoice) != "yes" AND LOWERCASE(continueChoice) != "y":
+                BREAK
+            END IF
+        END IF
+    END WHILE
+    
+    // Display final results
+    IF currentNoteCount == maxNotes:
+        PRINT "You've reached the maximum of 3 notes for this thread!"
+    END IF
+    
+    PRINT ""
+    PRINT "=== Your submitted notes ==="
+    FOR i FROM 0 TO LENGTH(submittedNotes) - 1:
+        PRINT (i + 1) + ". " + submittedNotes[i]
+    END FOR
+    
+    RETURN submittedNotes
+END FUNCTION
+
+// Alternative simpler version
+FUNCTION simpleNoteCollection():
+    notes = EMPTY_LIST
+    
+    FOR noteNumber FROM 1 TO 3:
+        validNote = FALSE
+        
+        WHILE NOT validNote:
+            PRINT "Enter note " + noteNumber + ":"
+            newNote = LOWERCASE(TRIM(GET_INPUT()))
+            
+            IF newNote IN notes:
+                PRINT "Duplicate detected! Enter a different note."
+            ELSE:
+                notes.ADD(newNote)
+                validNote = TRUE
+                PRINT "Note saved!"
+            END IF
+        END WHILE
+    END FOR
+    
+    RETURN notes
+END FUNCTION
+
+// Main program
+BEGIN MAIN:
+    userNotes = collectThreadNotes()
+    PRINT ""
+    PRINT "Session complete! Total unique notes: " + LENGTH(userNotes)
+END MAIN

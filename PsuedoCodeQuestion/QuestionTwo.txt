@@ -1,0 +1,119 @@
+// Gamified Note-Taking App - Meeting Insights Scoring System
+// Awards points based on employee note-taking activity
+
+FUNCTION calculateNoteScore():
+    // Get input from user
+    PRINT "Enter the number of notes written in the meeting:"
+    numberOfNotes = GET_INPUT()
+    
+    // Validate input is a non-negative integer
+    IF numberOfNotes < 0:
+        PRINT "Error: Number of notes cannot be negative!"
+        RETURN "Invalid input"
+    END IF
+    
+    // Scoring logic using if conditions
+    IF numberOfNotes >= 5:
+        pointsEarned = 10
+        message = "Excellent documentation! You earned " + pointsEarned + " points!"
+        RETURN pointsEarned
+    ELSE IF numberOfNotes >= 2:
+        pointsEarned = 5
+        message = "Good job taking notes! You earned " + pointsEarned + " points!"
+        RETURN pointsEarned
+    ELSE IF numberOfNotes == 1:
+        message = "You wrote 1 note. Write at least 2 notes to earn points!"
+        RETURN message
+    ELSE IF numberOfNotes == 0:
+        reminderMessage = "Reminder: Please add notes!"
+        RETURN reminderMessage
+    END IF
+END FUNCTION
+
+// Alternative version with clearer return handling
+FUNCTION scoreEmployeeNotes(noteCount):
+    // Input validation
+    IF noteCount < 0:
+        RETURN "Error: Invalid note count"
+    END IF
+    
+    // Determine scoring using if conditions
+    IF noteCount >= 5:
+        PRINT "🏆 Outstanding engagement!"
+        RETURN 10
+    ELSE IF noteCount >= 2:
+        PRINT "👍 Great participation!"
+        RETURN 5
+    ELSE IF noteCount == 1:
+        PRINT "📝 Almost there! Write 1 more note to earn points."
+        RETURN 0
+    ELSE IF noteCount == 0:
+        RETURN "Reminder: Please add notes!"
+    END IF
+END FUNCTION
+
+// Complete scoring system with user feedback
+FUNCTION gamifiedScoringSystem():
+    PRINT "=== Gamified Meeting Notes Scorer ==="
+    PRINT "Score points by documenting your meeting insights!"
+    PRINT ""
+    PRINT "Scoring Rules:"
+    PRINT "• 2-4 notes = 5 points"
+    PRINT "• 5+ notes = 10 points"
+    PRINT "• 0 notes = Reminder message"
+    PRINT ""
+    
+    result = calculateNoteScore()
+    
+    // Display result based on type returned
+    IF result IS_NUMBER:
+        PRINT "Points Earned: " + result
+        PRINT "Keep up the great documentation!"
+    ELSE:
+        PRINT result
+        PRINT "Remember: Good notes help everyone stay aligned!"
+    END IF
+    
+    RETURN result
+END FUNCTION
+
+// Batch processing version for multiple employees
+FUNCTION processTeamScores():
+    totalTeamPoints = 0
+    employeeCount = 0
+    
+    PRINT "Enter number of team members to process:"
+    teamSize = GET_INPUT()
+    
+    FOR employee FROM 1 TO teamSize:
+        PRINT ""
+        PRINT "Processing Employee #" + employee + ":"
+        
+        result = scoreEmployeeNotes(GET_INPUT())
+        
+        IF result IS_NUMBER:
+            totalTeamPoints = totalTeamPoints + result
+            employeeCount = employeeCount + 1
+        END IF
+    END FOR
+    
+    IF employeeCount > 0:
+        averageScore = totalTeamPoints / employeeCount
+        PRINT ""
+        PRINT "=== Team Summary ==="
+        PRINT "Total Team Points: " + totalTeamPoints
+        PRINT "Average Score: " + averageScore
+        PRINT "Active Contributors: " + employeeCount + "/" + teamSize
+    END IF
+END FUNCTION
+
+// Main program execution
+BEGIN MAIN:
+    PRINT "Welcome to the Gamified Note-Taking System!"
+    PRINT ""
+    
+    finalResult = gamifiedScoringSystem()
+    
+    PRINT ""
+    PRINT "Session Result: " + finalResult
+END MAIN

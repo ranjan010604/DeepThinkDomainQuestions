@@ -1,0 +1,57 @@
+// Learning Analytics Tool - Student Classification
+// Classifies students based on their engagement with Threadbuilder and Eaglebuilder
+
+FUNCTION classifyStudent():
+    // Get input from user
+    PRINT "Enter the number of notes posted by the student:"
+    numberOfNotes = GET_INPUT()
+    
+    // Validate input is a non-negative number
+    IF numberOfNotes < 0:
+        PRINT "Invalid input! Number of notes cannot be negative."
+        RETURN "Error"
+    END IF
+    
+    // Classification logic using if conditions
+    IF numberOfNotes >= 3:
+        classification = "Active Learner"
+        message = "Great engagement! This student is actively participating."
+    ELSE IF numberOfNotes >= 1 AND numberOfNotes <= 2:
+        classification = "Passive Learner" 
+        message = "Some participation shown. Could benefit from more engagement."
+    ELSE IF numberOfNotes == 0:
+        classification = "Needs Encouragement"
+        message = "No participation yet. Requires teacher intervention and support."
+    END IF
+    
+    // Display results
+    PRINT "Student Classification: " + classification
+    PRINT "Feedback: " + message
+    
+    RETURN classification
+END FUNCTION
+
+// Alternative compact version
+FUNCTION quickClassify(noteCount):
+    IF noteCount >= 3:
+        RETURN "Active Learner"
+    ELSE IF noteCount >= 1:
+        RETURN "Passive Learner"
+    ELSE:
+        RETURN "Needs Encouragement"
+    END IF
+END FUNCTION
+
+// Main program execution
+BEGIN MAIN:
+    PRINT "=== Learning Analytics Classification Tool ==="
+    PRINT "Analyzing student engagement with Threadbuilder and Eaglebuilder"
+    PRINT ""
+    
+    result = classifyStudent()
+    
+    IF result != "Error":
+        PRINT ""
+        PRINT "Classification complete!"
+    END IF
+END MAIN
